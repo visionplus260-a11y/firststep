@@ -1,0 +1,36 @@
+<script>
+/* app glue: the service worker tells the book when it was stopped or updated */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  function note(text, sticky) {
+    var d = document.createElement('div');
+    d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed;inset-inline:12px;bottom:14px;z-index:99999;background:#1b2a4a;color:#fff;' +
+      'padding:12px 16px;border-radius:12px;font:600 15px/1.8 "Readex Pro",Tahoma,sans-serif;text-align:center;' +
+      'box-shadow:0 8px 28px rgba(0,0,0,.4);border:2px solid #e0a106;max-width:520px;margin-inline:auto';
+    d.textContent = text;
+    document.body.appendChild(d);
+    if (!sticky) setTimeout(function () { d.remove(); }, 7000);
+  }
+  var stopped = false;
+  function onStopped() {
+    if (stopped) return; stopped = true;
+    note('تم إيقاف هذه النسخة من الكتاب. تواصل مع البائع.', true);
+    setTimeout(function () { location.replace('/'); }, 3500);
+  }
+  navigator.serviceWorker.addEventListener('message', function (e) {
+    var m = e.data || {};
+    if (m.type === 'revoked') onStopped();
+    else if (m.type === 'updated') note('وصل تحديث جديد للكتاب. سيظهر عند فتحه في المرة القادمة.');
+  });
+  // The check can finish before this script runs (fast connection), so the message is missed: look at the cache too.
+  // The listener is already in place above, so a wipe is caught either by the message or by this look.
+  if (window.caches) {
+    caches.open('awwal-data').then(function (c) { return c.match('/__token'); })
+      .then(function (t) { if (!t) onStopped(); }).catch(function () {});
+  }
+  window.addEventListener('online', function () {
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: 'check' });
+  });
+})();
+</script>

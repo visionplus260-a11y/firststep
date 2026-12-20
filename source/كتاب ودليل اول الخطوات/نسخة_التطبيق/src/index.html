@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>أوّل الخطوات</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#1b2a4a" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="أوّل الخطوات" />
+<link rel="stylesheet" href="/fonts.css" />
+<style>
+  :root { --navy:#0f2e67; --ink:#1b2a4a; --gold:#e0a106; --paper:#fbf7ee; --mute:#5b6678; --bad:#a63a2b; --ok:#2f6f73; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #17418f 0%, var(--navy) 45%, #0a1f48 100%) fixed;
+    color: var(--ink); display: flex; align-items: flex-start; justify-content: center;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  main { width: 100%; max-width: 440px; margin-top: 4vh; }
+  .cover { display: block; width: 150px; margin: 0 auto 18px; border-radius: 6px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.45), 0 0 0 2px rgba(224,161,6,.55); }
+  .card { background: var(--paper); border-radius: 18px; padding: 22px 20px 20px; box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+  h1 { margin: 0 0 6px; font-size: 21px; font-weight: 700; color: var(--ink); }
+  p { margin: 0 0 12px; line-height: 1.9; font-size: 15px; }
+  .mute { color: var(--mute); font-size: 13.5px; }
+  .panel[hidden] { display: none; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
+  input[type=text] {
+    width: 100%; font: 600 17px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase;
+    direction: ltr; text-align: center; padding: 13px 10px; border: 2px solid #cbd2df; border-radius: 12px; background: #fff; color: var(--ink);
+  }
+  input[type=text]:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(224,161,6,.25); }
+  button, .btn {
+    display: block; width: 100%; margin-top: 14px; padding: 14px; border: 0; border-radius: 12px; cursor: pointer; text-align: center; text-decoration: none;
+    font: 700 16px "Readex Pro", Tahoma, sans-serif; background: var(--ink); color: #fff;
+  }
+  button.gold, .btn.gold { background: var(--gold); color: #1b2a4a; }
+  button.ghost { background: transparent; color: var(--ink); border: 2px solid #cbd2df; }
+  button:disabled { opacity: .55; cursor: default; }
+  .msg { min-height: 24px; margin-top: 12px; font-size: 14.5px; line-height: 1.8; }
+  .msg.bad { color: var(--bad); } .msg.ok { color: var(--ok); }
+  ol { margin: 8px 0 12px; padding-inline-start: 22px; line-height: 2; font-size: 15px; }
+  details { margin-top: 14px; font-size: 14px; line-height: 1.9; }
+  summary { cursor: pointer; font-weight: 600; }
+  .note { background: #fff3d6; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.8; margin-top: 12px; }
+  .spin { width: 22px; height: 22px; border: 3px solid #cbd2df; border-top-color: var(--gold); border-radius: 50%; animation: s 0.9s linear infinite; margin: 8px auto; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  .foot { text-align: center; color: #c9d4ee; font-size: 12.5px; margin-top: 16px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<main>
+  <img class="cover" src="/icons/cover-small.jpg" alt="غلاف كتاب أوّل الخطوات" width="150" />
+  <div class="card">
+
+    <section class="panel" id="p-loading"><div class="spin" aria-label="جارٍ التحميل"></div></section>
+
+    <!-- opened inside WhatsApp / Instagram / another app, or the browser cannot keep the book -->
+    <section class="panel" id="p-external" hidden>
+      <h1>افتح الرابط في المتصفح</h1>
+      <p id="external-why">هذه الصفحة مفتوحة داخل تطبيق آخر (مثل واتساب)، وهو لا يستطيع حفظ الكتاب على جهازك.</p>
+      <ol>
+        <li>انسخ الرابط بالزر أدناه.</li>
+        <li>افتح <b>Safari</b> (آيفون وآيباد) أو <b>Chrome</b> (أندرويد وحاسوب).</li>
+        <li>الصق الرابط هناك.</li>
+      </ol>
+      <button class="gold" id="copy-link" type="button">نسخ الرابط</button>
+      <div class="msg" id="copy-msg"></div>
+    </section>
+
+    <!-- Apple: install first, then enter the code inside the installed app -->
+    <section class="panel" id="p-ios" hidden>
+      <h1>ثبّت الكتاب أولاً</h1>
+      <p>على آيفون وآيباد يجب تثبيت الكتاب قبل إدخال الرمز، حتى لا يُحسب جهازك مرتين.</p>
+      <ol>
+        <li>افتح هذه الصفحة في <b>Safari</b> (ليس من داخل واتساب).</li>
+        <li>اضغط زر <b>المشاركة</b> (المربع وفوقه سهم).</li>
+        <li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم «إضافة».</li>
+        <li>افتح الكتاب من الأيقونة الجديدة، وأدخل رمزك هناك.</li>
+      </ol>
+      <div class="note">بعد إدخال الرمز مرة واحدة داخل التطبيق، يُفتح الكتاب كل مرة بلا إنترنت.</div>
+    </section>
+
+    <section class="panel" id="p-code" hidden>
+      <h1>أدخل رمز الكتاب</h1>
+      <p class="mute">الرمز وصلك بعد الشراء. يعمل على <b>3 أجهزة</b> كحد أقصى (جوال، لابتوب، آيباد). تحتاج إنترنت هذه المرة فقط.</p>
+      <form id="form" autocomplete="off">
+        <label for="code">الرمز</label>
+        <input type="text" id="code" name="code" placeholder="AWL-XXXXX-XXXXX-XXXXX-XXXXX" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" />
+        <button class="gold" id="go" type="submit">فتح الكتاب</button>
+      </form>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="p-ready" hidden>
+      <h1>الكتاب جاهز على جهازك</h1>
+      <p>تم حفظ الكتاب وهو يعمل <b>بلا إنترنت</b>، بكل ما فيه من بحث وإرشاد واختبارات.</p>
+      <a class="btn gold" id="open-book" href="/read">افتح الكتاب</a>
+      <button class="ghost" id="install" type="button" hidden>ثبّت الكتاب كتطبيق على جهازك</button>
+      <details id="how-install">
+        <summary>كيف أثبّت الكتاب كتطبيق؟</summary>
+        <p><b>أندرويد (Chrome):</b> من القائمة ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+        <p><b>لابتوب (Chrome أو Edge):</b> اضغط أيقونة التثبيت في شريط العنوان، أو من القائمة اختر «تثبيت أوّل الخطوات».</p>
+        <p><b>آيفون وآيباد:</b> يجب أن تثبّت قبل إدخال الرمز. إن أدخلته في Safari فاستمر في استعماله من Safari.</p>
+      </details>
+      <div class="msg" id="ready-msg"></div>
+    </section>
+
+  </div>
+  <div class="foot" id="foot">كتاب «أوّل الخطوات» · نورس الشمري<span id="support"></span></div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var SUPPORT = '__SUPPORT__';
+  var DATA = 'awwal-data';
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent || '';
+
+  if (SUPPORT) $('support').innerHTML = '<br>للمساعدة: ' + SUPPORT.replace(/[<>&]/g, '');
+
+  // ---------- where are we running? ----------
+  var isApple = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  // in-app browsers: names in the user agent, Android WebView, and iOS web views (no "Safari/" token)
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|Telegram|\bGSA\//i.test(ua) ||
+              /; wv\)/.test(ua) || (isApple && /AppleWebKit/.test(ua) && !/Safari\//.test(ua) && !standalone);
+
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferredPrompt = e;
+    $('install').hidden = false;
+  });
+  $('install').addEventListener('click', function () {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.finally(function () { deferredPrompt = null; $('install').hidden = true; });
+  });
+
+  function show(name) {
+    ['loading', 'external', 'ios', 'code', 'ready'].forEach(function (n) { $('p-' + n).hidden = (n !== name); });
+  }
+
+  // ---------- small helpers ----------
+  function deviceLabel() {
+    var os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : 'Device';
+    var br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
+    return os + ' / ' + br + (standalone ? ' / app' : '');
+  }
+  function randomId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var a = new Uint8Array(16); crypto.getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function jsonRes(obj) { return new Response(JSON.stringify(obj), { headers: { 'content-type': 'application/json' } }); }
+
+  async function readState() {
+    var cache = await caches.open(DATA);
+    var tok = await cache.match('/__token');
+    var book = await cache.match('/read');
+    var t = null;
+    if (tok) { try { t = await tok.json(); } catch (e) { t = null; } }
+    return { token: t && t.token, deviceId: t && t.deviceId, hasBook: !!(t && t.token && book) };
+  }
+
+  async function getDeviceId(state) {
+    var id = null;
+    try { id = localStorage.getItem('awwal-did'); } catch (e) { /* storage blocked */ }
+    if (!id && state && state.deviceId) id = state.deviceId;
+    if (!id) id = randomId();
+    try { localStorage.setItem('awwal-did', id); } catch (e) { /* ignore */ }
+    return id;
+  }
+
+  var ERRORS = {
+    invalid: 'الرمز غير صحيح. انسخه كاملاً كما وصلك، مع التأكد من الأحرف.',
+    revoked: 'هذا الرمز متوقف. تواصل مع البائع.',
+    limit: 'وصل هذا الرمز إلى الحد الأقصى (3 أجهزة). تواصل مع البائع إن كنت تحتاج جهازاً جديداً.',
+    bad_request: 'تعذّر قراءة الرمز. تأكد من نسخه كاملاً.',
+    server_not_configured: 'الموقع غير مجهّز بعد. تواصل مع البائع.',
+    server_error: 'حدثت مشكلة عند الموقع. حاول بعد قليل.',
+    network: 'لا يوجد اتصال بالإنترنت. أول مرة تحتاج الإنترنت، ثم يعمل الكتاب بدونه.'
+  };
+
+  // ---------- activation ----------
+  $('form').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var code = $('code').value.trim();
+    var msg = $('msg'), btn = $('go');
+    msg.className = 'msg'; msg.textContent = '';
+    if (!code) { msg.className = 'msg bad'; msg.textContent = 'اكتب الرمز أولاً.'; return; }
+    btn.disabled = true; btn.textContent = 'جارٍ التحقق…';
+    try {
+      var state = await readState();
+      var deviceId = await getDeviceId(state);
+      var r = await fetch('/api/activate', {
+        method: 'POST', headers: { 'content-type': 'application/json' }, cache: 'no-store',
+        body: JSON.stringify({ code: code, deviceId: deviceId, label: deviceLabel() })
+      });
+      var j = {}; try { j = await r.json(); } catch (e) { /* not json */ }
+      if (!r.ok || !j.token) { throw new Error(j.error || (r.status >= 500 ? 'server_error' : 'bad_request')); }
+
+      btn.textContent = 'جارٍ تنزيل الكتاب…';
+      var b = await fetch('/api/book', { headers: { Authorization: 'Bearer ' + j.token }, cache: 'no-store' });
+      if (!b.ok) { throw new Error('server_error'); }
+      var html = await b.text();
+      if (html.length < 10000 || html.indexOf('data-book-id') < 0) { throw new Error('server_error'); }
+
+      var cache = await caches.open(DATA);
+      await cache.put('/read', new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } }));
+      await cache.put('/__meta', jsonRes({ version: j.version }));
+      await cache.put('/__token', jsonRes({ token: j.token, deviceId: deviceId })); // last: its presence means "ready"
+      // ask the browser not to clear this storage when it is short of space (it may refuse; nothing breaks)
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* ignore */ }
+
+      $('ready-msg').className = 'msg ok';
+      $('ready-msg').textContent = 'تم. الكتاب محفوظ على هذا الجهاز.';
+      show('ready');
+    } catch (e) {
+      var key = (e && ERRORS[e.message]) ? e.message : 'network';
+      msg.className = 'msg bad'; msg.textContent = ERRORS[key];
+      btn.disabled = false; btn.textContent = 'فتح الكتاب';
+    }
+  });
+
+  // ---------- opening the book ----------
+  async function waitForController() {
+    if (navigator.serviceWorker.controller) return true;
+    await new Promise(function (res) {
+      navigator.serviceWorker.addEventListener('controllerchange', res, { once: true });
+      setTimeout(res, 2500);
+    });
+    return !!navigator.serviceWorker.controller;
+  }
+  $('open-book').addEventListener('click', async function (ev) {
+    if (navigator.serviceWorker.controller) return; // normal link to /read
+    ev.preventDefault();
+    var ok = await waitForController();
+    if (ok) { location.href = '/read'; }
+    else { $('ready-msg').className = 'msg bad'; $('ready-msg').textContent = 'أعد تحميل هذه الصفحة مرة واحدة ثم اضغط «افتح الكتاب».'; }
+  });
+
+  $('copy-link').addEventListener('click', async function () {
+    var link = location.origin + '/';
+    try { await navigator.clipboard.writeText(link); $('copy-msg').className = 'msg ok'; $('copy-msg').textContent = 'تم نسخ الرابط: ' + link; }
+    catch (e) { $('copy-msg').className = 'msg'; $('copy-msg').textContent = 'انسخ الرابط يدوياً: ' + link; }
+  });
+
+  // ---------- start ----------
+  async function boot() {
+    if (inApp) { show('external'); return; }
+    if (!('serviceWorker' in navigator) || !window.caches) {
+      $('external-why').textContent = 'هذا المتصفح لا يدعم حفظ الكتاب على الجهاز.';
+      show('external'); return;
+    }
+    try {
+      await navigator.serviceWorker.register('/sw.js');
+      await navigator.serviceWorker.ready;
+    } catch (e) {
+      $('external-why').textContent = 'المتصفح لا يسمح بحفظ الكتاب (ربما بسبب التصفح الخاص).';
+      show('external'); return;
+    }
+    var st = await readState();
+    if (st.hasBook) {
+      if (standalone && await waitForController()) { location.replace('/read'); return; }
+      show('ready'); return;
+    }
+    if (isApple && !standalone) { show('ios'); return; }
+    show('code');
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

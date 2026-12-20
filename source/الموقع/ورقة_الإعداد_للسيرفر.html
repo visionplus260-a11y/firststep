@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ورقة الإعداد: ربط موقع «أوّل الخطوات» بالسيرفر</title>
+<style>
+  body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif; line-height: 2; max-width: 880px; margin: 0 auto; padding: 24px 18px 60px; color: #1b2a4a; background: #fbf7ee; }
+  h1 { font-size: 26px; border-bottom: 4px solid #e0a106; padding-bottom: 8px; }
+  h2 { font-size: 20px; margin-top: 34px; background: #0f2e67; color: #fff; padding: 6px 14px; border-radius: 8px; }
+  code, pre { direction: ltr; unicode-bidi: plaintext; background: #eef1f7; border-radius: 6px; padding: 1px 6px; font-family: Consolas, monospace; font-size: 14px; }
+  pre { display: block; padding: 10px 14px; overflow-x: auto; white-space: pre; text-align: left; }
+  .warn { background: #ffe9e5; border-right: 5px solid #a63a2b; padding: 10px 14px; border-radius: 8px; }
+  .note { background: #fff3d6; border-right: 5px solid #e0a106; padding: 10px 14px; border-radius: 8px; }
+  .ok { background: #e3f1ee; border-right: 5px solid #2f6f73; padding: 10px 14px; border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 10px 0; }
+  td, th { border: 1px solid #cbd2df; padding: 6px 10px; text-align: right; vertical-align: top; }
+  th { background: #e8ecf5; }
+  li { margin-bottom: 6px; }
+  .tick::before { content: "☐ "; }
+</style>
+</head>
+<body>
+
+<h1>ورقة الإعداد: ربط موقع «أوّل الخطوات» بالسيرفر</h1>
+<p>هذه الورقة هي «قائمة العمل» المختصرة. الشرح الكامل لكل نقطة في <b>دليل_الدفع_والنشر.html</b> داخل مجلد <code>كتاب ودليل اول الخطوات\نسخة_التطبيق</code>.</p>
+
+<div class="ok"><b>قبل أي شيء: شاهد الموقع على جهازك.</b> انقر مرتين على <b>معاينة_الموقع.bat</b> (في هذا المجلد). يفتح صفحة فيها الموقع كاملاً، وتجرّب الشراء بصفحة دفع تجريبية بدل «ويل». لا شيء منها على الإنترنت. أغلق نافذة الأوامر حين تنتهي.</div>
+
+<h2>1. ما هو جاهز عندك الآن</h2>
+<table>
+<tr><th>الشيء</th><th>أين هو</th><th>ما هو</th></tr>
+<tr><td><b>مجلد القارئ والدفع</b></td><td><code>كتاب ودليل اول الخطوات\نسخة_التطبيق\dist</code></td><td>الكتاب وصفحة إدخال الرمز وخادم الدفع. هذا ما ترفعه إلى مشروع Cloudflare.</td></tr>
+<tr><td><b>مجلد الموقع</b></td><td><code>الموقع\موقع_للنشر</code></td><td>الصفحات العشر. مبني الآن بوضع «قبل الصدور» لأن عنوان القارئ لم يُحدَّد. يُعاد بناؤه (الخطوة 3) فيصير جاهزاً للبيع.</td></tr>
+<tr><td><b>بناء_الموقع_للنشر.bat</b></td><td>هذا المجلد</td><td>انقر مرتين، يسألك عن عنوان القارئ ورقم الدعم، ويعيد بناء مجلد الموقع. لا يرفع شيئاً.</td></tr>
+<tr><td><b>معاينة_الموقع.bat</b></td><td>هذا المجلد</td><td>المعاينة المحلية.</td></tr>
+<tr><td><b>نصوص_تكتبها_أنت</b></td><td>هذا المجلد</td><td>ثلاثة ملفات: نبذة المؤلف القصيرة، ونبذة المؤلف الكاملة، وسياسة الاسترجاع. تكتبها أنت، وفيها شرح داخل الملف.</td></tr>
+<tr><td><b>مفتاح الاختبار المؤقت</b></td><td><code>C:\Users\Shather\AwwalSecrets\test_signing.key</code></td><td>لمشروع الاختبار فقط. لا علاقة له بمفتاحك الحقيقي <code>signing.key</code>.</td></tr>
+<tr><td><b>أداة فحص «ويل»</b></td><td><code>نسخة_التطبيق\tools\wayl_smoke.mjs</code></td><td>تجريب دفعة واحدة مع «ويل» الحقيقي بوضع الاختبار.</td></tr>
+</table>
+
+<div class="warn"><b>ثلاث قواعد لا تُكسر.</b>
+<ul>
+<li>مفتاح «ويل» (<code>WAYL_API_KEY</code>) تضعه أنت بنفسك سراً (Secret) في Cloudflare. لا تلصقه في المحادثة ولا في ملف.</li>
+<li>مشروع الاختبار منفصل عن الحقيقي، بمفتاح توقيع ومخزن خاصين به. لا تجرّب الدفع التجريبي على المشروع الحقيقي أبداً.</li>
+<li>لا تلمس موقع الدليل المجاني <code>firststepsbook.netlify.app</code>: ملف PDF يرتبط به.</li>
+</ul></div>
+
+<h2>2. الترتيب (خطوة بخطوة)</h2>
+<p class="note">يوجد ترتيب لا بد منه: عنوان القارئ يلزم لبناء الموقع، وعنوان الموقع يلزم للقارئ. لذلك تُنشئ القارئ أولاً (من دون عنوان الموقع)، ثم تبني الموقع وترفعه، ثم تعود فتضع عنوان الموقع في القارئ.</p>
+<ol>
+<li class="tick"><b>اكتب النصوص الثلاثة</b> في <code>نصوص_تكتبها_أنت</code> (يمكن تأجيلها، لكنها لازمة قبل الإعلان).</li>
+<li class="tick"><b>أنشئ حساب Cloudflare</b> (مجاني) إن لم يكن عندك.</li>
+<li class="tick"><b>مشروع الاختبار:</b> أنشئ مشروع Pages باسم <code>awwal-test</code> (الرفع المباشر)، واسحب مجلد <code>dist</code> كاملاً. انسخ عنوانه (مثل <code>https://awwal-test.pages.dev</code>). إن كان الاسم محجوزاً سيضيف Cloudflare جزءاً إلى الاسم، فانسخ العنوان كما ظهر.</li>
+<li class="tick"><b>مخزن الاختبار:</b> أنشئ مخزن KV جديداً باسم <code>awwal-test-codes</code> واربطه بالمشروع باسم الربط <code>CODES</code> (أحرف كبيرة).</li>
+<li class="tick"><b>المتغيرات والأسرار</b> لمشروع الاختبار: من الجدول في القسم 3. <b>مفتاح التوقيع</b> هنا هو محتوى الملف <code>test_signing.key</code>.</li>
+<li class="tick"><b>ابنِ موقع الاختبار:</b> انقر <b>بناء_الموقع_للنشر.bat</b>، وعند السؤال الأول الصق عنوان <code>awwal-test</code>. ثم ارفع مجلد <code>موقع_للنشر</code> كموقع <b>جديد</b> (Cloudflare Pages باسم <code>awwal-test-site</code>، أو Netlify). انسخ عنوانه.</li>
+<li class="tick">ارجع إلى مشروع <code>awwal-test</code> وأضف <code>SITE_ORIGIN</code> بعنوان موقع الاختبار، ثم <b>أعد رفع <code>dist</code></b> (Create new deployment). بعد أي تغيير في المتغيرات أعد الرفع.</li>
+<li class="tick"><b>اختبر مع «ويل» الحقيقي:</b> شغّل <code>wayl_smoke.mjs</code> (انظر القسم 5 في دليل الدفع والنشر)، وأرسل لي ما طبعته. ثم جرّب شراءً تجريبياً كاملاً من موقع الاختبار: يجب أن تعود إلى صفحة الشكر ويظهر الرمز مع شريط «هذا طلب تجريبي»، ويفتح الرمز الكتاب في قارئ الاختبار.</li>
+<li class="tick"><b>المشروع الحقيقي:</b> أنشئ <code>awwal</code> بالطريقة نفسها، بمخزنك ومفتاحك الحقيقيين (انظر القسم 3 في دليل البائع)، وبالقيم الحقيقية في الجدول. ابنِ الموقع الحقيقي وارفعه كموقع ثالث، ثم ضع عنوانه في <code>SITE_ORIGIN</code>.</li>
+<li class="tick"><b>قبل فتح البيع:</b> رد «ويل» المكتوب وصل، والنصوص الثلاثة مكتوبة، والشروط والخصوصية راجعتها وأجبت «نعم» في البناء الأخير، وعند فتح <code>رابط_القارئ/api/config</code> ترى <code>"test":false</code>.</li>
+<li class="tick"><b>افتح البيع:</b> <code>SALES_OPEN=true</code> وأعد الرفع. أول عملية شراء اجعلها أنت بنفسك.</li>
+</ol>
+
+<h2>3. القيم التي تكتبها في Cloudflare</h2>
+<p>من المشروع: <b>Settings ← Variables and secrets</b>. النوع <b>Text</b> إلا حيث كُتب «سر».</p>
+<table>
+<tr><th>الاسم</th><th>مشروع الاختبار <code>awwal-test</code></th><th>المشروع الحقيقي <code>awwal</code></th></tr>
+<tr><td><code>WAYL_API_KEY</code> (سر)</td><td colspan="2">مفتاح «ويل» نفسه في الاثنين. تنسخه من لوحة «ويل» ← التكاملات.</td></tr>
+<tr><td><code>SIGNING_KEY</code> (سر)</td><td>محتوى <code>AwwalSecrets\test_signing.key</code></td><td>محتوى <code>AwwalSecrets\signing.key</code> (مفتاحك الحقيقي، ولا يتغير بعد أول بيع)</td></tr>
+<tr><td><code>WAYL_ENV</code></td><td><code>test</code></td><td><code>live</code></td></tr>
+<tr><td><code>SALES_OPEN</code></td><td><code>true</code></td><td><code>false</code> إلى أن تقرر الفتح</td></tr>
+<tr><td><code>PRICE_IQD</code></td><td><code>1000</code></td><td><b>سعرك أنت</b> (لم أضع رقماً من عندي)</td></tr>
+<tr><td><code>SITE_ORIGIN</code></td><td>عنوان موقع الاختبار، بلا <code>/</code> في آخره</td><td>عنوان الموقع الحقيقي، بلا <code>/</code> في آخره</td></tr>
+<tr><td>الربط <code>CODES</code> (KV)</td><td>مخزن جديد خاص بالاختبار</td><td>مخزنك الحالي</td></tr>
+<tr><td><code>TURNSTILE_SECRET</code> (سر، اختياري)</td><td colspan="2">فقط إن فعّلت التحقق البشري، ويلزمه مفتاح الموقع في بناء الموقع.</td></tr>
+</table>
+
+<h2>4. ما أحتاجه منك لأكمل أنا</h2>
+<ul>
+<li>اسم الحالة الحقيقية عند «ويل» (من أداة <code>wayl_smoke</code>) لأتأكد أن الدفع يُعترف به.</li>
+<li>السعر وموعد الإصدار (أضيف الموعد إلى الصفحات حين تقرره).</li>
+<li>رقم واتساب الدعم.</li>
+<li>نصوص النبذتين والاسترجاع.</li>
+</ul>
+
+<h2>5. إن لم يعمل شيء</h2>
+<table>
+<tr><th>ما تراه</th><th>السبب الأغلب</th></tr>
+<tr><td>صفحة الشراء تقول «يصدر قريباً» رغم أنك فتحت البيع</td><td>نسيت إعادة رفع <code>dist</code> بعد تغيير المتغيرات، أو <code>SITE_ORIGIN</code> فارغ، أو مفتاح «ويل» غير موضوع، أو عنوان القارئ في بناء الموقع خاطئ. افتح <code>رابط_القارئ/api/config</code> وانظر قيمة <code>open</code>.</td></tr>
+<tr><td>شريط «نسخة اختبار» ظاهر في الموقع الحقيقي</td><td><code>WAYL_ENV</code> ليس <code>live</code> في المشروع الحقيقي. لا تعلن قبل إصلاحه.</td></tr>
+<tr><td>بعد الدفع الصفحة تبقى «ننتظر تأكيد الدفع»</td><td>اسم حالة «تم الدفع» عند «ويل» غير ما توقعناه: شغّل أداة الفحص وأرسل لي ما طبعته.</td></tr>
+<tr><td>«لم نجد هذا الطلب»</td><td>رابط ناقص أو قديم أو تغيّر السعر ولم يُكتب القديم في <code>OLD_PRICES</code>.</td></tr>
+</table>
+
+</body>
+</html>

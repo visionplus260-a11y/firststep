@@ -1,0 +1,51 @@
+<!doctype html><html lang="ar" dir="rtl" data-mode="pre"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>شكراً — أوّل الخطوات</title><meta name="description" content="رمز كتابك التفاعلي."><meta name="theme-color" content="#070E26"><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="css/site.css"></head><body><header class="top"><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path fill="none" stroke="#D4AF5A" stroke-width="1.4" stroke-linejoin="round" d="M0.00,-10.00 L2.14,-5.17 L7.07,-7.07 L5.17,-2.14 L10.00,0.00 L5.17,2.14 L7.07,7.07 L2.14,5.17 L0.00,10.00 L-2.14,5.17 L-7.07,7.07 L-5.17,2.14 L-10.00,0.00 L-5.17,-2.14 L-7.07,-7.07 L-2.14,-5.17 Z"/></svg><span>أوّل الخطوات</span></a><nav class="nav" aria-label="التنقل الرئيسي"><a href="book.html">الكتاب</a><a href="aspects.html">الجوانب</a><a href="author.html">المؤلف</a><a href="faq.html">الأسئلة</a></nav><a class="btn btn-gold btn-sm" data-when="pre" href="waitlist.html">سجّل اهتمامك</a><a class="btn btn-gold btn-sm" data-when="sale" href="buy.html">احصل على الكتاب</a><button class="menu" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
+<main><section class="band" style="padding-top:calc(64px + 64px)"><div class="wrap" style="max-width:780px">
+<div class="warn" id="test-banner" hidden style="margin-bottom:32px"><b>هذا طلب تجريبي.</b> لم يُدفع فيه مال حقيقي، والرمز الذي يظهر هنا للاختبار فقط.</div>
+
+<div class="state" data-state="ok">
+  <h1 class="display" style="font-size:clamp(36px,5.4vw,64px)">تم الدفع. هذا رمزك.</h1>
+  <p class="lead" style="margin:18px 0 28px">احفظه أو انسخه، فهو مفتاح كتابك على أجهزتك الثلاثة.</p>
+  <p><span class="code" id="the-code">AWL-XXXXX-XXXXX-XXXXX-XXXXX</span></p>
+  <div class="row" style="margin:28px 0 40px"><button class="btn btn-gold" id="copy-code">انسخ الرمز</button><a class="btn btn-line" href="#reader">افتح الكتاب</a></div>
+  <div class="warn" style="margin-bottom:40px"><b>افتح الرابط في Chrome أو Safari.</b> إن كنت داخل إنستغرام أو واتساب فانسخ الرابط وافتحه في المتصفح، لأن التطبيق لا يستطيع حفظ الكتاب هناك.</div>
+  <h2 class="display" style="font-size:30px;margin-bottom:24px">ثبّت الكتاب وأدخل الرمز.</h2>
+  <ol class="steps">
+    <li><b>ثبّت الكتاب.</b> آيفون وآيباد: زر «المشاركة» ثم «إضافة إلى الشاشة الرئيسية». أندرويد: «تثبيت التطبيق» من القائمة. لابتوب: أيقونة التثبيت في شريط العنوان.</li>
+    <li><b>افتحه من الأيقونة الجديدة</b> وأدخل رمزك. تحتاج إنترنت هذه المرة فقط.</li>
+    <li><b>اقرأ بلا إنترنت</b> بعد ذلك على كل جهاز ثبّتّه، حتى ثلاثة أجهزة.</li>
+  </ol>
+  <p class="note" style="margin-top:32px">صفحة الشكر هذه قابلة للحفظ: ارجع إليها من الرابط نفسه في أي وقت لترى رمزك. وإن احتجت مساعدة فاذهب إلى <a class="link" href="recover.html">استرجاع الرمز</a>.</p>
+</div>
+
+<div class="state center" data-state="pending">
+  <h1 class="display" style="font-size:clamp(34px,5vw,56px)">ننتظر تأكيد الدفع.</h1>
+  <p class="lead" style="margin:18px auto 0">قد يستغرق التأكيد دقيقة. اترك هذه الصفحة مفتوحة، وسيظهر رمزك هنا تلقائياً.</p>
+  <div class="bar-wait"><i></i></div>
+  <p class="note" id="pending-late" hidden style="margin:24px auto 0;max-width:34em">تأخر التأكيد أكثر من المعتاد. إن كنت قد دفعت فلا تدفع مرة ثانية، وسيظهر رمزك هنا حين يصل التأكيد. وإن طال الأمر فراسلنا من صفحة <a class="link" href="recover.html">استرجاع الرمز</a>.</p>
+</div>
+
+<div class="state center" data-state="failed">
+  <h1 class="display" style="font-size:clamp(34px,5vw,56px)">لم يكتمل الدفع.</h1>
+  <p class="lead" style="margin:18px auto 28px">لم يصلنا تأكيد الدفع. يمكنك المحاولة مرة أخرى، وإن كنت ترى أن مبلغاً خُصم منك فراسلنا.</p>
+  <div class="row"><a class="btn btn-gold" href="buy.html">حاول مرة أخرى</a><a class="link" href="recover.html">دفعت وتظن أن الخصم تم؟</a></div>
+</div>
+
+<div class="state center" data-state="expired">
+  <h1 class="display" style="font-size:clamp(34px,5vw,56px)">انتهت صلاحية رابط الدفع.</h1>
+  <p class="lead" style="margin:18px auto 28px">روابط الدفع تنتهي بعد ساعة. ابدأ من جديد وسنجهز لك رابطاً آخر.</p>
+  <div class="row"><a class="btn btn-gold" href="buy.html">ابدأ من جديد</a></div>
+</div>
+
+<div class="state center" data-state="unknown">
+  <h1 class="display" style="font-size:clamp(34px,5vw,56px)">لم نجد هذا الطلب.</h1>
+  <p class="lead" style="margin:18px auto 28px">تأكد من أنك فتحت الرابط كاملاً كما وصلك بعد الدفع. وإن دفعت فعلاً فراسلنا وسنجده لك.</p>
+  <div class="row"><a class="btn btn-gold" href="recover.html">استرجاع الرمز</a></div>
+</div>
+
+<div class="state center" data-state="refunded">
+  <h1 class="display" style="font-size:clamp(34px,5vw,56px)">أُوقف هذا الرمز.</h1>
+  <p class="lead" style="margin:18px auto 28px">أُوقف الرمز لأن مبلغ هذا الطلب أُعيد إليك. إن كان ذلك خطأ فراسلنا.</p>
+  <div class="row"><a class="link" href="recover.html">راسلنا</a></div>
+</div>
+
+</div></section></main><footer><div class="wrap"><div class="foot"><div><a class="brand" href="index.html"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path fill="none" stroke="#D4AF5A" stroke-width="1.4" stroke-linejoin="round" d="M0.00,-10.00 L2.14,-5.17 L7.07,-7.07 L5.17,-2.14 L10.00,0.00 L5.17,2.14 L7.07,7.07 L2.14,5.17 L0.00,10.00 L-2.14,5.17 L-7.07,7.07 L-5.17,2.14 L-10.00,0.00 L-5.17,-2.14 L-7.07,-7.07 L-2.14,-5.17 Z"/></svg><span>أوّل الخطوات</span></a><p style="margin-top:14px;max-width:22em">دليل الأسئلة الذكية والحوار الواعي لاختيار الشريك المناسب وبناء حياة مستقرة.</p></div><div><h4>الكتاب</h4><a href="book.html">الكتاب التفاعلي</a><a href="aspects.html">الجوانب الثمانية</a><a href="author.html">المؤلف</a></div><div><h4>ابدأ</h4><a href="https://firststepsbook.netlify.app/join?source=guide">الدليل المجاني</a><a href="waitlist.html" data-when="pre">قائمة الانتظار</a><a href="buy.html" data-when="sale">احصل على الكتاب</a><a href="recover.html">استرجاع الرمز</a><a href="faq.html">الأسئلة الشائعة</a></div><div><h4>تواصل</h4><a href="https://www.instagram.com/firststeps.book">إنستغرام: firststeps.book</a><a href="#">واتساب الدعم: [رقم واتساب الدعم]</a><a href="legal.html#privacy">الخصوصية</a><a href="legal.html#terms">الشروط</a><a href="legal.html#refund">الاسترجاع</a></div></div><div class="legalline">© 2026 أوّل الخطوات — نورس الشمري. الكتاب لا يقدّم فتاوى ولا أحكاماً قانونية، ولا يغني عن استشارة مختص عند الحاجة.</div></div></footer><div class="sticky-buy" role="complementary"><span data-when="pre">الكتاب قيد الإصدار</span><span data-when="sale">السعر: <b data-price>[يُحدَّد]</b></span><a class="btn btn-gold btn-sm" data-when="pre" href="waitlist.html">سجّل اهتمامك</a><a class="btn btn-gold btn-sm" data-when="sale" href="buy.html">احصل على الكتاب</a></div><div class="proto" role="region" aria-label="نموذج تجريبي"><b>نموذج تجريبي</b><div class="seg"><button data-mode-btn="pre" aria-pressed="true">قبل الصدور</button><button data-mode-btn="sale" aria-pressed="false">البيع</button></div><div class="seg"><span>حالة الصفحة:</span><a data-st="ok" href="thanks.html?state=ok">مدفوع</a><a data-st="pending" href="thanks.html?state=pending">قيد المعالجة</a><a data-st="failed" href="thanks.html?state=failed">لم يكتمل</a><a data-st="expired" href="thanks.html?state=expired">منتهي</a><a data-st="unknown" href="thanks.html?state=unknown">غير معروف</a><a data-st="refunded" href="thanks.html?state=refunded">مسترجع</a></div></div><script src="js/site.js"></script></body></html>
