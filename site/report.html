@@ -1,0 +1,53 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>تقرير المنصات | أوّل الخطوات</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#E9DEC7"><link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/report.css"></head><body class="report">
+<header class="top"><div class="wrap"><div class="nav-tile"><a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="44" height="44"><span>أوّل الخطوات</span></a><button class="btn btn-tint btn-sm" id="logout" type="button" hidden>خروج</button></div></div></header>
+<main class="wrap">
+
+<section class="tile narrow" id="login" hidden>
+  <h1 class="display h-side">تقرير المنصات</h1>
+  <p class="lead" id="login-lead" style="margin:14px 0 26px">هذه الصفحة لك وحدك، ففيها أسماء المسجّلين وأرقامهم. اكتب كلمة السر التي اخترتها أنت في ملف الإعدادات.</p>
+  <form id="login-form"><div class="field"><label for="pw">كلمة السر</label><input id="pw" type="password" autocomplete="current-password" class="ltr" required></div>
+    <p class="note" id="login-hint" hidden></p><p class="warn" id="login-err" role="alert" hidden></p><button class="btn btn-main" type="submit">افتح التقرير</button></form>
+</section>
+
+<div id="view" hidden>
+  <section class="tile dark royal rep-head">
+    <div><h1 class="display h-side">من أين يأتي قرّاؤك؟</h1><p class="lead" id="range"></p></div>
+    <div class="seg" role="group" aria-label="الفترة"><button type="button" data-days="7">7 أيام</button><button type="button" data-days="30">30 يوماً</button><button type="button" data-days="90">90 يوماً</button><button type="button" data-days="0">كل المدة</button></div>
+  </section>
+
+  <section class="tile sand"><h2 class="display h-mid">ماذا تقول الأرقام؟</h2><ul class="says" id="notes"></ul></section>
+
+  <section class="tile"><h2 class="display h-mid">كل منصة على حدة</h2>
+    <table class="plat"><thead><tr><th scope="col">المنصة</th><th scope="col">زاروا الموقع</th><th scope="col">فتحوا صفحة الدليل</th><th scope="col">سجّلوا</th><th scope="col">وصلهم الدليل</th><th scope="col">من كل 100 زائر</th></tr></thead><tbody id="rows"></tbody><tfoot id="sum"></tfoot></table>
+    <p class="note" id="auto"></p>
+    <details class="how"><summary>كيف تُحسب هذه الأرقام؟</summary><p>المنصة تُعرف من رابطها الخاص أولاً (الروابط أدناه)، فإن غاب فمن الموقع أو التطبيق الذي جاء منه الزائر. «وصلهم الدليل» يعني من نزّله أو قرأه في الصفحة، مرة واحدة لكل تسجيل. العمود الأخير يقسم من وصلهم الدليل على من فتحوا صفحته. لا يُحفظ عنوان إنترنت ولا اسم مع الزيارات. من يدخل مرتين في يومين يُحسب زيارتين.</p></details>
+  </section>
+
+  <section class="tile"><h2 class="display h-mid" id="days-h">الدليل يوماً بعد يوم</h2><p class="note" id="day-line" aria-live="polite"></p><div class="days" id="days"></div><div class="days-x" id="days-x"></div></section>
+
+  <section class="tile"><h2 class="display h-mid">رابط كل منصة</h2><p class="lead" style="margin:10px 0 18px">ضع في كل حساب رابطه هو. هكذا يعرف التقرير من أين جاء الزائر.</p><ul class="links" id="links"></ul></section>
+
+  <section class="tile" id="reg"><h2 class="display h-mid">المسجّلون بالأرقام</h2>
+    <div class="reg-cards" id="reg-cards"></div>
+    <h3 class="reg-sub">حسب البلد</h3><div class="reg-countries" id="reg-countries"></div>
+    <div class="reg-head"><h3 class="reg-sub">الإيميلات <span id="reg-emails-n"></span></h3><input class="reg-q" id="reg-q" type="search" placeholder="بحث بالاسم أو الإيميل أو البلد" aria-label="بحث في المسجّلين"></div>
+    <div class="table-wrap"><table class="reg-table"><thead><tr><th>الاسم</th><th>الإيميل</th><th>واتساب</th><th>البلد</th><th>التاريخ</th></tr></thead><tbody id="reg-rows"></tbody></table></div>
+    <p class="note" id="reg-empty" hidden>لا مسجّلين بعد.</p>
+  </section>
+  <section class="tile" id="people"><div class="leads-head"><h2 class="display h-mid">المسجّلون والمتابعة <span id="leads-n"></span></h2><a class="btn btn-line btn-sm" href="/api/admin/leads.csv">نزّل القائمة لإكسل</a></div>
+    <p class="lead" id="follow-say" style="margin:0 0 14px"></p>
+    <div class="seg" id="stages" role="group" aria-label="من تريد أن ترى"></div>
+    <div class="leads" id="leads"></div>
+    <details class="how"><summary>كيف أتابع المسجّلين؟</summary><p>اضغط «افتح رسالته»: يفتح واتساب على هذا الشخص والرسالة مكتوبة، فتقرؤها وتعدّلها وترسلها أنت. الموقع لا يرسل شيئاً وحده. لكل شخص ثلاث رسائل لا أكثر: الأولى بعد التسجيل، والثانية بعدها بثلاثة أيام، والثالثة بعد أربعة أيام. من ردّ غيّر حالته إلى «ردّ»، ومن كتب «إيقاف» اجعله «لا يريد»، فلا يظهر له زر رسالة بعدها.</p></details></section>
+
+  <section class="tile" id="codes" hidden><h2 class="display h-mid">رمز مشترٍ</h2><p class="lead" style="margin:10px 0 18px">غيّر جهازه، أو ضاع رمزه، أو استرجع ماله؟ الصق رمزه، أو مرجع طلبه من لوحة «ويل».</p>
+    <form id="code-form"><div class="field"><label for="code-in">الرمز أو مرجع الطلب</label><input id="code-in" type="text" class="ltr" autocomplete="off" spellcheck="false" required></div><button class="btn btn-main" type="submit">ابحث</button></form>
+    <p class="warn" id="code-err" role="alert" hidden></p>
+    <div id="code-box" aria-live="polite" hidden><p class="code-line"><b class="ltr" id="code-out"></b><span id="code-say"></span></p><div class="row"><button class="btn btn-line btn-sm" id="code-free" type="button"></button><button class="btn btn-sm del" id="code-stop" type="button"></button></div><p class="note" id="code-note"></p></div></section>
+
+  <section class="tile"><label class="check" style="margin:0"><input type="checkbox" id="mine"><span><b>لا تحسب هذا الجهاز.</b> زياراتك وتجاربك من هذا المتصفح لا تدخل في الأرقام. فعّلها على كل جهاز تستعمله أنت.</span></label></section>
+</div>
+</main><script src="js/report.js"></script></body></html>

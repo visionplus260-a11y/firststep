@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /thanks.html
+Disallow: /thanks
+Disallow: /api/
+Disallow: /app/
+
+Sitemap: __ORIGIN__/sitemap.xml
