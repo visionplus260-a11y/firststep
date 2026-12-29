@@ -91,3 +91,13 @@
 .reg-table td.ltr{direction:ltr;text-align:end;unicode-bidi:isolate}
 .table-wrap{overflow-x:auto}
 @media (max-width:640px){.reg-table td:nth-child(5),.reg-table th:nth-child(5){display:none}}
+.post-form{display:grid;gap:14px}
+.post-form .field{display:grid;gap:6px;font-size:15px}
+.post-form .field span{color:var(--muted)}
+.post-form input,.post-form textarea{font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.post-form .ltr{direction:ltr;text-align:left}
+.post-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.post-form .btn{justify-self:start}
+.posts-list{list-style:none;margin:0;padding:0}
+.posts-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.posts-list li b{flex:1 1 200px}

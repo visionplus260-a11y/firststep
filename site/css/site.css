@@ -467,3 +467,21 @@ dialog .btn-line{border-color:rgba(15,30,74,.3)}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+/* المنشورات وصور الكتاب في الرئيسية */
+.posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--gap);margin-top:18px}
+.post{display:flex;flex-direction:column;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.post img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--sand)}
+.post-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{margin:0;font-size:19px;line-height:1.5;color:var(--navy)}
+.post p{margin:0;color:var(--muted);line-height:1.8;white-space:pre-line}
+.post time{font-size:13px;color:var(--muted)}
+.post .btn{align-self:flex-start;margin-top:auto}
+.gallery-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:18px;align-items:center}
+.gallery figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.gallery img{display:block;width:100%;border-radius:16px;box-shadow:0 18px 36px -22px rgba(15,30,74,.55);background:var(--sand);object-fit:cover;object-position:top}
+.gallery figcaption{font-size:14px;color:var(--muted);text-align:center}
+.gallery .g-cover img,.gallery .g-phone img{aspect-ratio:3/4}
+.gallery .g-wide{grid-column:span 2}.gallery .g-wide img{aspect-ratio:16/10}
+@media (max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){main.wrap{padding-bottom:84px}}

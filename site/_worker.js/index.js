@@ -54,6 +54,7 @@ function db(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, at TEXT NOT NULL, form TEXT, name TEXT, phone TEXT UNIQUE, email TEXT, country TEXT, source TEXT, consent TEXT, test INTEGER DEFAULT 0, stage TEXT, msgs INTEGER DEFAULT 0, touched TEXT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS events (at TEXT NOT NULL, k TEXT, s TEXT, v TEXT, g TEXT, d TEXT, a TEXT, b INTEGER)'),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS events_at ON events(at)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, at TEXT NOT NULL, title TEXT NOT NULL, body TEXT, link TEXT, label TEXT, img BLOB, img_type TEXT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS gtok (g TEXT PRIMARY KEY, dl INTEGER DEFAULT 0, rd INTEGER DEFAULT 0)'),
   ]).catch((e) => { ready = null; throw e; });
   return ready.then(() => env.DB);
@@ -146,6 +147,40 @@ async function hit(env, req) { // زيارة أو فتح صفحة الدليل. 
   return end();
 }
 
+
+// ---------- المنشورات: يضيفها صاحب الموقع من لوحة التقرير وتظهر في الرئيسية ----------
+const IMG_TYPES = { 'image/jpeg': 1, 'image/png': 1, 'image/webp': 1 };
+const sniff = (b) => (b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b[0] === 0x89 && b[1] === 0x50 ? 'image/png' : b[0] === 0x52 && b[1] === 0x49 && b[8] === 0x57 && b[9] === 0x45 ? 'image/webp' : '');
+const cleanLink = (v) => { const s = String(v || '').trim(); if (!s) return ''; if (/^\/[^/\\]/.test(s) && s.length <= 300) return s; try { const u = new URL(s); return u.protocol === 'https:' && s.length <= 500 ? u.href : null; } catch { return null; } };
+const oneLine = (v, n) => String(v || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+const postOut = (r) => ({ id: r.id, at: r.at, title: r.title, body: r.body || '', link: r.link || '', label: r.label || '', img: !!r.has_img });
+async function listPosts(d, n) { return (await d.prepare('SELECT id, at, title, body, link, label, img IS NOT NULL AS has_img FROM posts ORDER BY at DESC LIMIT ?').bind(n).all()).results.map(postOut); }
+async function publicPosts(env) {
+  const d = await db(env); if (!d) return json(200, { posts: [] });
+  return json(200, { posts: await listPosts(d, 12) }, { 'cache-control': 'public, max-age=60' });
+}
+async function postImage(env, url) {
+  const d = await db(env), id = String(url.searchParams.get('id') || '');
+  const r = d && /^[0-9a-f]{12}$/.test(id) ? await d.prepare('SELECT img, img_type FROM posts WHERE id = ?').bind(id).first() : null;
+  if (!r || !r.img) return json(404, { error: 'not_found' });
+  return new Response(new Uint8Array(r.img), { headers: { ...base(false), 'content-type': r.img_type || 'image/jpeg', 'cache-control': 'public, max-age=31536000, immutable' } });
+}
+async function addPost(d, req) {
+  let f; try { f = await req.formData(); } catch { return json(400, { error: 'bad' }); }
+  const title = oneLine(f.get('title'), 120); if (title.length < 2) return json(400, { error: 'title' });
+  const body = String(f.get('body') || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, 1500);
+  const link = cleanLink(f.get('link')); if (link === null) return json(400, { error: 'link' });
+  const label = oneLine(f.get('label'), 40);
+  let img = null, type = null; const file = f.get('image');
+  if (file && typeof file === 'object' && file.size) {
+    if (file.size > 1_500_000) return json(413, { error: 'image_size' });
+    img = new Uint8Array(await file.arrayBuffer()); type = sniff(img); if (!IMG_TYPES[type]) return json(415, { error: 'image_type' });
+  }
+  const id = randHex(6);
+  await d.prepare('INSERT INTO posts (id, at, title, body, link, label, img, img_type) VALUES (?,?,?,?,?,?,?,?)').bind(id, new Date().toISOString(), title, body, link, label, img, type).run();
+  return json(200, { ok: true, id });
+}
+
 // ---------- لوحة التقرير ----------
 const adminSig = async (env, exp) => sign(env, 'admin:' + (await sha256hex(adminPass(env))), String(exp)); // تغيير كلمة السر يُخرج كل الأجهزة
 async function isAdmin(env, req) {
@@ -188,6 +223,13 @@ async function admin(env, req, p, url, origin) {
       countries: Object.entries(by).sort((a, b) => b[1] - a[1]).map(([name, n]) => ({ name, n })) };
     return json(200, { ...sum, from: from || (ev[0] ? dayOf(ev[0].at) : day(0)), to: day(0), notes: conclude(sum, prev), origin, open, stages: STAGES, gate: !no(env.GUIDE_FORM), codes: !!cfg(env, 'SIGNING_KEY'), demo: false, names: SOURCES, main: MAIN, reg,
       leads: [...people.filter((l) => l.due), ...people.filter((l) => !l.due).reverse().slice(0, 1000)], leadsTotal: real.length });
+  }
+  if (p === '/api/admin/posts' && req.method === 'GET') return json(200, { posts: await listPosts(d, 100) });
+  if (p === '/api/admin/posts' && req.method === 'POST') return addPost(d, req);
+  if (p === '/api/admin/post-delete' && req.method === 'POST') {
+    let b = {}; try { b = JSON.parse(await readBody(req, 2000)) || {}; } catch { /* معرّف فارغ */ }
+    const r = await d.prepare('DELETE FROM posts WHERE id = ?').bind(String(b.id || '')).run();
+    return json(r.meta && r.meta.changes ? 200 : 404, { ok: true });
   }
   if (p === '/api/admin/leads.csv' && req.method === 'GET') {
     const rows = [['التاريخ (بغداد)', 'الاسم', 'واتساب', 'الإيميل', 'البلد', 'المنصة', 'وافق على المراسلة', 'المتابعة', 'عدد الرسائل', 'آخر رسالة', 'تجربة'].map(csvCell).join(',')];
@@ -272,6 +314,8 @@ async function handle(req, env) {
       const out = new Headers(r.headers); for (const [k, v] of Object.entries(base(false))) if (!out.has(k)) out.set(k, v);
       return new Response(r.body, { status: r.status, headers: out });
     }
+    if (p === '/api/posts' && get) return publicPosts(env);
+    if (p === '/api/post-img' && get) return postImage(env, url);
     if (p === '/api/hit' && req.method === 'POST') return hit(env, req);
     if (p === '/api/lead' && req.method === 'POST') return lead(env, req);
     if (p === '/api/guide' && get) return guideFile(env, req, url, origin);

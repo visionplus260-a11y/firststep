@@ -29,6 +29,35 @@
       'مرحباً ' + name + '. الدليل يشرح كيف يبدأ الحوار، وفي كتاب «أوّل الخطوات» الأسئلة نفسها: 58 موضوعاً في ثمانية جوانب، ومعها إرشاد حين يتعثر الحوار.\n\n' + (d.open ? 'تجدونه هنا: ' : 'شاهدوا ما فيه هنا: ') + link][p.next] || '';
   }
 
+  // منشورات الرئيسية
+  var PERR = { title: 'اكتب عنواناً، حرفين على الأقل.', link: 'الرابط يبدأ بـ / لصفحة من الموقع، أو بـ https://', image_size: 'الصورة أكبر من 1.5 ميغابايت. صغّرها وجرّب.', image_type: 'الصورة لازم تكون JPG أو PNG أو WebP.' };
+  function loadPosts() {
+    fetch('/api/admin/posts').then(function (r) { return r.json(); }).then(function (j) {
+      var ul = $('posts-list'); if (!ul) return; ul.textContent = ''; var list = (j && j.posts) || [];
+      $('posts-n').textContent = '(' + list.length + ')';
+      if (!list.length) ul.appendChild(el('li', 'note', 'ما نشرت شيئاً بعد.'));
+      list.forEach(function (p) {
+        var li = el('li'); li.appendChild(el('b', '', p.title)); li.appendChild(el('span', 'note', nice(p.at.slice(0, 10)) + (p.img ? '، مع صورة' : '')));
+        var del = el('button', 'btn btn-line btn-sm', 'احذف'); del.type = 'button';
+        del.addEventListener('click', function () {
+          if (del.dataset.sure !== '1') { del.dataset.sure = '1'; del.textContent = 'متأكد؟'; setTimeout(function () { del.dataset.sure = ''; del.textContent = 'احذف'; }, 4000); return; }
+          post('/api/admin/post-delete', { id: p.id }).then(loadPosts);
+        });
+        li.appendChild(del); ul.appendChild(li);
+      });
+    }).catch(function () {});
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var f = $('post-form'); if (!f) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var err = $('post-err'), btn = f.querySelector('button[type=submit]'); err.hidden = true; btn.disabled = true;
+      fetch('/api/admin/posts', { method: 'POST', body: new FormData(f) }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
+        btn.disabled = false;
+        if (j.ok) { f.reset(); loadPosts(); return; }
+        err.textContent = PERR[j.error] || 'ما انحفظ المنشور. حاول مرة ثانية.'; err.hidden = false;
+      }).catch(function () { btn.disabled = false; err.textContent = 'ما انحفظ المنشور. تأكد من الإنترنت.'; err.hidden = false; });
+    });
+  });
   var regList = [];
   function drawReg(d) { // المسجّلون بالأرقام: العدد، والبلدان، والإيميلات
     var R = d.reg; $('reg').hidden = !R; if (!R) return;
@@ -101,6 +130,7 @@
     });
 
     drawReg(d);
+    loadPosts();
     $('leads-n').textContent = d.leadsTotal ? '(' + d.leadsTotal + ')' : '';
     var L = $('leads'); L.textContent = '';
     var due = d.leads.filter(function (p) { return p.due; }).length;

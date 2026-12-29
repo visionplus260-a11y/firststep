@@ -30,6 +30,17 @@
 
   <section class="tile"><h2 class="display h-mid">رابط كل منصة</h2><p class="lead" style="margin:10px 0 18px">ضع في كل حساب رابطه هو. هكذا يعرف التقرير من أين جاء الزائر.</p><ul class="links" id="links"></ul></section>
 
+  <section class="tile" id="posts-admin"><h2 class="display h-mid">منشورات الرئيسية</h2><p class="lead" style="margin:10px 0 18px">عرض، خبر، سؤال، أو رأي قارئ. يظهر في الصفحة الرئيسية فور نشره.</p>
+    <form id="post-form" class="post-form">
+      <label class="field"><span>العنوان</span><input name="title" maxlength="120" required></label>
+      <label class="field"><span>النص</span><textarea name="body" rows="4" maxlength="1500"></textarea></label>
+      <label class="field"><span>صورة (اختياري، JPG أو PNG أو WebP، أقل من 1.5 ميغابايت)</span><input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <div class="post-two"><label class="field"><span>رابط الزر (اختياري)</span><input name="link" class="ltr" placeholder="/buy أو https://…"></label><label class="field"><span>كتابة الزر</span><input name="label" maxlength="40" placeholder="احصل على الكتاب"></label></div>
+      <p class="warn" id="post-err" role="alert" hidden></p>
+      <button class="btn btn-main" type="submit">انشر في الرئيسية</button>
+    </form>
+    <h3 class="reg-sub">منشوراتك <span id="posts-n"></span></h3><ul class="posts-list" id="posts-list"></ul>
+  </section>
   <section class="tile" id="reg"><h2 class="display h-mid">المسجّلون بالأرقام</h2>
     <div class="reg-cards" id="reg-cards"></div>
     <h3 class="reg-sub">حسب البلد</h3><div class="reg-countries" id="reg-countries"></div>
