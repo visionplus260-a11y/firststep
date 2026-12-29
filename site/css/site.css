@@ -485,3 +485,9 @@ dialog .btn-line{border-color:rgba(15,30,74,.3)}
 .gallery .g-wide{grid-column:span 2}.gallery .g-wide img{aspect-ratio:16/10}
 @media (max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){main.wrap{padding-bottom:84px}}
+/* سبعة روابط في القائمة: لا تنكسر الكلمات، وتضيق المسافات قبل أن تتحول القائمة إلى زر */
+.nav a,.nav-tile .btn{white-space:nowrap}
+@media (max-width:1240px){.nav a{padding-inline:clamp(9px,1.1vw,14px);font-size:14.5px}}
+@media (max-width:1000px){.nav{display:none}.menu{display:block}.nav-tile .btn{display:none}
+  .nav-open .nav{display:grid;position:absolute;top:calc(var(--nav-h) + 8px);inset-inline:0;justify-content:stretch;background:var(--navy);border:1px solid rgba(212,175,90,.5);box-shadow:0 26px 50px -18px rgba(3,8,28,.8);border-radius:20px;padding:12px 24px}
+  .nav-open .nav a{border:0;padding:12px 0;font-size:18px}.nav-open .nav a+a{border-top:1px solid var(--line)}}
